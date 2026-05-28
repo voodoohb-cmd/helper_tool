@@ -36,7 +36,15 @@ IS_FROZEN = getattr(sys, "frozen", False)
 # ─────────────────────────────────────────────
 # Config file name & default template
 # ─────────────────────────────────────────────
-DEFAULT_CONFIG_FILE = "pdf_config.md"
+# When running as a frozen .exe, resolve config relative to the exe's own
+# directory so the user edits the file sitting next to the exe, not wherever
+# they happen to launch it from.
+if IS_FROZEN:
+    _BASE_DIR = os.path.dirname(sys.executable)
+else:
+    _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+DEFAULT_CONFIG_FILE = os.path.join(_BASE_DIR, "pdf_config.md")
 
 DEFAULT_CONFIG_TEMPLATE = """\
 # PDF Combiner Configuration
